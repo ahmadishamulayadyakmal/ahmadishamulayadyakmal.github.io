@@ -1003,3 +1003,9 @@ img { display: block; max-width: 100%; }
   }
   .hero-anim, .reveal { opacity: 1; translate: none; }
 }
+
+/* Accessibility: skip link, visible link focus in project cards */
+.skip-link { position: absolute; left: -9999px; top: 0; z-index: 300; background: #fff; color: #000; padding: .6rem 1rem; }
+.skip-link:focus { left: 1rem; top: 1rem; }
+.project-card h3 a { color: inherit; }
+.project-card h3 a:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }

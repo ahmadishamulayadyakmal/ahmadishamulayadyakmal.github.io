@@ -1,102 +1,96 @@
 /* ================================================================
-   MAIN.JS — Ahmad Ishamul Personal Website
+   MAIN.JS - Ahmad Ishamul personal website
    ================================================================
-   HOW TO UPDATE YOUR DATA:
-   1. CERTIFICATES → edit the `certificates` array below
-      Each item: { title, org, year, level, category, file }
-      - level: "Internasional" | "Nasional" | "Universitas" | "Kabupaten" | "Regional Asia"
-      - category: used for filter buttons — "Prestasi" | "Sertifikasi" | "Project" | "Organisasi" | "Internship"
-      - file: filename inside assets/images/certificates/ (e.g. "Gold Medal IYBC.pdf")
-              Leave file:"" if you don't have the file yet
-
-   2. PROJECTS → edit the `projects` array below
-
-   3. PROFILE PHOTO → place your photo at assets/images/profile.jpg
-      Then uncomment the <img> line in the profile-placeholder div in index.html
+   HOW TO UPDATE:
+   1. CERTIFICATES: edit the `certificates` array (text only, no files).
+      Each item: { title, org, year, level, category, label }
+      - level: "International" | "National" | "University" | "District" | "Regional Asia"
+      - category: "Competition" | "Organization" | "Credential"
+   2. PROJECTS: edit the `projects` array.
+   3. SOFTWARE PROJECTS: edit the `repos` array.
 ================================================================ */
 
 // ----------------------------------------------------------------
-// CERTIFICATES DATA
+// CERTIFICATES DATA (titles only; scans are not published)
 // ----------------------------------------------------------------
 const certificates = [
   // ── INTERNATIONAL ACHIEVEMENTS ──
-  { title: "Gold Medal — IYBC (International Youth Business Competition)", org: "Indonesian Young Scientist Association", year: 2022, level: "Internasional", category: "Competition", label: "Business Plan", file: "Gold Medal IYBC.pdf" },
-  { title: "Silver Medal — Glocolis (Global Competition for Life Science)", org: "Indonesian Young Scientist Association", year: 2022, level: "Internasional", category: "Competition", label: "Research and Innovation", file: "Silver Medal Glocolis.pdf" },
-  { title: "Silver Medal — IEI2C (Indonesia Education International Innovative Competition)", org: "Indonesian Federation Publisher of Research Innovation", year: 2022, level: "Internasional", category: "Competition", label: "Business Plan", file: "Silver Medal IEI2C BP.pdf" },
-  { title: "Silver Medal — IEI2C (Indonesia Education International Innovative Competition) Scientific Paper", org: "Indonesian Federation Publisher of Research Innovation", year: 2022, level: "Internasional", category: "Competition", label: "Research and Innovation", file: "Silver Medal IEI2C PAPER.pdf" },
-  { title: "Silver Medal — WYIIA (World Youth Invention and Innovation Award)", org: "Indonesian Young Scientist Association", year: 2021, level: "Internasional", category: "Competition", label: "Research and Innovation", file: "Silver Medal WYIIA.pdf" },
-  { title: "Bronze Medal — YISF (Youth International Science Fair)", org: "Indonesian Young Scientist Association", year: 2021, level: "Internasional", category: "Competition", file: "Bronze Medal YISF.pdf" },
-  { title: "1st Place — Essay Competition", org: "PPIT Chengdu", year: 2025, level: "Internasional", category: "Competition", label: "Essay Competition", file: "Juara 1 Esai PPIT Chengdu.jpg" },
-  { title: "Participant — AWMUN III (ASEAN World Model United Nations)", org: "International Global Network", year: 2019, level: "Internasional", category: "Competition", label: "Model United Nation", file: "AWMUN III.png" },
-  { title: "Member — SINO (Scholars of Indonesia-China Network)", org: "SINO", year: 2025, level: "Internasional", category: "Organization", file: "SK Anggota 01-ORG-X-25.pdf" },
+  { title: "Gold Medal — IYBC (International Youth Business Competition)", org: "Indonesian Young Scientist Association", year: 2022, level: "International", category: "Competition", label: "Business Plan" },
+  { title: "Silver Medal — Glocolis (Global Competition for Life Science)", org: "Indonesian Young Scientist Association", year: 2022, level: "International", category: "Competition", label: "Research and Innovation" },
+  { title: "Silver Medal — IEI2C (Indonesia Education International Innovative Competition)", org: "Indonesian Federation Publisher of Research Innovation", year: 2022, level: "International", category: "Competition", label: "Business Plan" },
+  { title: "Silver Medal — IEI2C (Indonesia Education International Innovative Competition) Scientific Paper", org: "Indonesian Federation Publisher of Research Innovation", year: 2022, level: "International", category: "Competition", label: "Research and Innovation" },
+  { title: "Silver Medal — WYIIA (World Youth Invention and Innovation Award)", org: "Indonesian Young Scientist Association", year: 2021, level: "International", category: "Competition", label: "Research and Innovation" },
+  { title: "Bronze Medal — YISF (Youth International Science Fair)", org: "Indonesian Young Scientist Association", year: 2021, level: "International", category: "Competition" },
+  { title: "1st Place — Essay Competition", org: "PPIT Chengdu", year: 2025, level: "International", category: "Competition", label: "Essay Competition" },
+  { title: "Participant — AWMUN III (ASEAN World Model United Nations)", org: "International Global Network", year: 2019, level: "International", category: "Competition", label: "Model United Nation" },
+  { title: "Member — SINO (Scholars of Indonesia-China Network)", org: "SINO", year: 2025, level: "International", category: "Organization" },
 
   // ── REGIONAL ASIA ──
-  { title: "Runner Up — South East Asia University ICON", org: "Indonesia Banking School", year: 2021, level: "Regional Asia", category: "Competition", label: "Idea Competition", file: "Sea U Icon.pdf" },
+  { title: "Runner Up — South East Asia University ICON", org: "Indonesia Banking School", year: 2021, level: "Regional Asia", category: "Competition", label: "Idea Competition" },
 
   // ── NATIONAL ACHIEVEMENTS ──
-  { title: "Beswan Djarum — Djarum Beasiswa Plus (Batch 37)", org: "Djarum Foundation", year: 2022, level: "Nasional", category: "Competition", label: "Awardee", file: "Beswan Djarum 37.pdf" },
-  { title: "1st Place — National Poster Competition EPIC (Dies Natalis Elektro)", org: "Jurusan Teknik Elektro UNEJ", year: 2022, level: "Nasional", category: "Competition", label: "Poster Design", file: "Juara 1_EPIC.pdf" },
-  { title: "2nd Place — LIDM (Ministry of Education Certificate)", org: "Kemendikbud Ristek", year: 2021, level: "Nasional", category: "Competition", label: "Research and Innovation", file: "Juara 2_LIDM Kementrian.pdf" },
-  { title: "Funding Recipient — KBMI (Kemendikbud Business Incubator)", org: "Kemendikbud Ristek", year: 2021, level: "Nasional", category: "Competition", label: "Business Funding", file: "Lolos Pendanaan_KBMI.pdf" },
-  { title: "Best Team — BPCPRE (Business Plan Competition in Renewable Energy)", org: "UNDP Indonesia", year: 2022, level: "Nasional", category: "Competition", label: "Business Plan", file: "Best Team_BPCPRE.pdf" },
-  { title: "Top 5 — ETIC 2022 (Energy Transition Innovation Challenge)", org: "Nexus Energy & Kementerian ESDM RI", year: 2022, level: "Nasional", category: "Competition", label: "Research and Innovation", file: "Top 5_ETIC.pdf" },
-  { title: "Top 5 — Think Efficiency", org: "Shell & SRE (Society of Renewable Energy)", year: 2023, level: "Nasional", category: "Competition", label: "Energy Efficiency Competition", file: "Top 5_Think Efficiency.pdf" },
-  { title: "Finalist — NBPC (National Business Plan Competition)", org: "PTN / HMJ", year: 2022, level: "Nasional", category: "Competition", label: "Business Plan", file: "Finalis NBPC.pdf" },
-  { title: "Finalist — LKTIN PESC 2021", org: "Himpunan Elektro UM", year: 2021, level: "Nasional", category: "Competition", label: "Scientific Writing Competition", file: "Finalis PESC.pdf" },
-  { title: "Finalist — UNYSEF #10 (UNY Scientific Fair)", org: "UKM Penelitian UNY", year: 2021, level: "Nasional", category: "Competition", label: "Scientific Writing Competition", file: "Finalis UNYSEF.pdf" },
-  { title: "Runner Up — LKTIN IMATETANI", org: "IMATETANI", year: 2022, level: "Nasional", category: "Competition", file: "Harapan 1 LKTIN IMATETANI.png" },
-  { title: "2nd Place — Estec III", org: "Estec", year: 2022, level: "Nasional", category: "Competition", label: "Scientific Writing Competition", file: "Juara 2_Estec III.png" },
-  { title: "Finalist — NUSPEST", org: "PTN / Lembaga", year: 2022, level: "Nasional", category: "Competition", label: "Scientific Writing Competition", file: "Finalis NUSPEST.png" },
+  { title: "Beswan Djarum — Djarum Beasiswa Plus (Batch 37)", org: "Djarum Foundation", year: 2022, level: "National", category: "Competition", label: "Awardee" },
+  { title: "1st Place — National Poster Competition EPIC (Dies Natalis Elektro)", org: "Dept. of Electrical Engineering, UNEJ", year: 2022, level: "National", category: "Competition", label: "Poster Design" },
+  { title: "2nd Place — LIDM (Ministry of Education Certificate)", org: "Ministry of Education (Kemendikbud Ristek)", year: 2021, level: "National", category: "Competition", label: "Research and Innovation" },
+  { title: "Funding Recipient — KBMI (Ministry of Education Business Incubator)", org: "Ministry of Education (Kemendikbud Ristek)", year: 2021, level: "National", category: "Competition", label: "Business Funding" },
+  { title: "Best Team — BPCPRE (Business Plan Competition in Renewable Energy)", org: "UNDP Indonesia", year: 2022, level: "National", category: "Competition", label: "Business Plan" },
+  { title: "Top 5 — ETIC 2022 (Energy Transition Innovation Challenge)", org: "Nexus Energy & Kementerian ESDM RI", year: 2022, level: "National", category: "Competition", label: "Research and Innovation" },
+  { title: "Top 5 — Think Efficiency", org: "Shell & SRE (Society of Renewable Energy)", year: 2023, level: "National", category: "Competition", label: "Energy Efficiency Competition" },
+  { title: "Finalist — NBPC (National Business Plan Competition)", org: "State university / student association", year: 2022, level: "National", category: "Competition", label: "Business Plan" },
+  { title: "Finalist — LKTIN PESC 2021", org: "Electrical Engineering Student Association, UM", year: 2021, level: "National", category: "Competition", label: "Scientific Writing Competition" },
+  { title: "Finalist — UNYSEF #10 (UNY Scientific Fair)", org: "UKM Penelitian UNY", year: 2021, level: "National", category: "Competition", label: "Scientific Writing Competition" },
+  { title: "Runner Up — LKTIN IMATETANI", org: "IMATETANI", year: 2022, level: "National", category: "Competition" },
+  { title: "2nd Place — Estec III", org: "Estec", year: 2022, level: "National", category: "Competition", label: "Scientific Writing Competition" },
+  { title: "Finalist — NUSPEST", org: "State university / institution", year: 2022, level: "National", category: "Competition", label: "Scientific Writing Competition" },
 
   // ── UNIVERSITY ACHIEVEMENTS ──
-  { title: "Mahasiswa Berprestasi — Faculty of Engineering 2021 (Pilmapres FT)", org: "FT Universitas Jember", year: 2021, level: "Universitas", category: "Competition", label: "Pemilihan Mahasiswa Berprestasi", file: "Pilmapres FT 2021.pdf" },
-  { title: "Mahasiswa Berprestasi — Faculty of Engineering 2022 (Pilmapres FT)", org: "FT Universitas Jember", year: 2022, level: "Universitas", category: "Competition", label: "Pemilihan Mahasiswa Berprestasi", file: "Pilmapres FT 2022.pdf" },
-  { title: "Rank 2 — Outstanding Student, University of Jember (Pilmapres UNEJ)", org: "Universitas Jember", year: 2022, level: "Universitas", category: "Competition", label: "Pemilihan Mahasiswa Berprestasi", file: "PILMAPRES_Juara.pdf" },
-  { title: "Campus Ambassador Favorite — Duta Kampus UNEJ", org: "Universitas Jember", year: 2022, level: "Universitas", category: "Competition", label: "Campus Ambassador Competition", file: "Duta Kampus_Favorit.pdf" },
-  { title: "1st Place — PKM Raya (Karsa Cipta Category)", org: "Universitas Jember", year: 2022, level: "Universitas", category: "Competition", label: "Pekan Kreatifitas Mahasiswa", file: "PKM Raya_1 Poster KC.pdf" },
-  { title: "Participant — PKM Raya Presentation (Karsa Cipta)", org: "Universitas Jember", year: 2022, level: "Universitas", category: "Competition", label: "Pekan Kreatifitas Mahasiswa", file: "PKM Raya_3 Presentasi KC.pdf" },
-  { title: "Participant — Logo Design Competition, Electrical Engineering", org: "FT Universitas Jember", year: 2022, level: "Universitas", category: "Competition", file: "Lomba Logo Jurusan.pdf" },
+  { title: "Outstanding Student — Faculty of Engineering 2021 (Pilmapres FT)", org: "FT Universitas Jember", year: 2021, level: "University", category: "Competition", label: "Outstanding Student Selection" },
+  { title: "Outstanding Student — Faculty of Engineering 2022 (Pilmapres FT)", org: "FT Universitas Jember", year: 2022, level: "University", category: "Competition", label: "Outstanding Student Selection" },
+  { title: "Rank 2 — Outstanding Student, University of Jember (Pilmapres UNEJ)", org: "Universitas Jember", year: 2022, level: "University", category: "Competition", label: "Outstanding Student Selection" },
+  { title: "Campus Ambassador Favorite — Duta Kampus UNEJ", org: "Universitas Jember", year: 2022, level: "University", category: "Competition", label: "Campus Ambassador Competition" },
+  { title: "1st Place — PKM Raya (Karsa Cipta Category)", org: "Universitas Jember", year: 2022, level: "University", category: "Competition", label: "Student Creativity Week" },
+  { title: "Participant — PKM Raya Presentation (Karsa Cipta)", org: "Universitas Jember", year: 2022, level: "University", category: "Competition", label: "Student Creativity Week" },
+  { title: "Participant — Logo Design Competition, Electrical Engineering", org: "FT Universitas Jember", year: 2022, level: "University", category: "Competition" },
 
   // ── CERTIFICATIONS ──
-  // New entries from CV — upload the PDF with the exact `file` name below and the button will show it
-  { title: "Cloud & Generative AI Fundamentals on AWS", org: "Dicoding Indonesia", year: 2026, level: "Nasional", category: "Credential", file: "Dicoding_AWS Cloud GenAI.pdf" },
-  { title: "Applied Machine Learning", org: "Dicoding Indonesia", year: 2022, level: "Nasional", category: "Credential", file: "Dicoding_Applied Machine Learning.pdf" },
-  { title: "Building Machine Learning Systems", org: "Dicoding Indonesia", year: 2026, level: "Nasional", category: "Credential", file: "Dicoding_Building ML Systems.pdf" },
-  { title: "Deep Learning Fundamentals", org: "Dicoding Indonesia", year: "", level: "Nasional", category: "Credential", file: "Dicoding_Deep Learning Fundamentals.pdf" },
-  { title: "Generative AI Fundamentals", org: "Dicoding Indonesia", year: 2026, level: "Nasional", category: "Credential", file: "Dicoding_Generative AI Fundamentals.pdf" },
-  { title: "Data Analysis for Beginners", org: "Dicoding Indonesia", year: 2026, level: "Nasional", category: "Credential", file: "Dicoding_Data Analysis.pdf" },
-  { title: "Data Science Fundamentals", org: "Dicoding Indonesia", year: 2026, level: "Nasional", category: "Credential", file: "Dicoding_Data Science Fundamentals.pdf" },
-  { title: "Data Science with Microsoft Fabric — Data Processing Fundamentals", org: "Dicoding Indonesia", year: 2026, level: "Nasional", category: "Credential", file: "sertifikat_course_902_1510859_260226145240.pdf" },
-  { title: "Building Gen AI Applications with Microsoft Azure", org: "Dicoding Indonesia", year: 2026, level: "Nasional", category: "Credential", file: "sertifikat_course_899_1510859_150326110907.pdf" },
-  { title: "Data Processing Fundamentals", org: "Dicoding Indonesia", year: 2026, level: "Nasional", category: "Credential", file: "sertifikat_course_708_1510859_250326114410.pdf" },
-  { title: "Machine Learning for Beginners", org: "Dicoding Indonesia", year: 2026, level: "Nasional", category: "Credential", file: "sertifikat_course_184_1510859_290326090040.pdf" },
-  { title: "Fundamentals of Artificial Intelligence", org: "Dicoding Indonesia", year: 2026, level: "Nasional", category: "Credential", file: "sertifikat_course_653_1510859_280326145627.pdf" },
-  { title: "Personal Development Strategy", org: "Dicoding Indonesia", year: 2026, level: "Nasional", category: "Credential", file: "sertifikat_course_697_1510859_290326191337.pdf" },
-  { title: "Prompt Engineering for Software Developers", org: "Dicoding Indonesia", year: 2026, level: "Nasional", category: "Credential", file: "sertifikat_course_753_1510859_280326152133.pdf" },
-  { title: "Programming with Python — Fundamentals", org: "Dicoding Indonesia", year: 2026, level: "Nasional", category: "Credential", file: "sertifikat_course_86_1510859_280326192907.pdf" },
-  { title: "Git & GitHub Fundamentals", org: "Dicoding Indonesia", year: 2022, level: "Nasional", category: "Credential", file: "Dicoding_Studi Independent.pdf" },
-  { title: "Data Visualization Fundamentals", org: "Dicoding Indonesia", year: 2021, level: "Nasional", category: "Credential", file: "Dicoding_Dasar Visualisasi Data.pdf" },
-  { title: "Independent Certified Study (SIB) — Front-End & Machine Learning", org: "Dicoding / Kemendikbud", year: 2022, level: "Nasional", category: "Credential", file: "SIB.pdf" },
-  { title: "Renewable Power and Electricity Systems", org: "Coursera / University of Colorado Boulder", year: 2023, level: "Internasional", category: "Credential", file: "Coursera KWKAQDY2GEQW.pdf" },
-  { title: "Electrical Power Generation — An Industrial Outlook", org: "Coursera / L&T EduTech", year: 2023, level: "Internasional", category: "Credential", file: "Coursera Q4V8U4T47QRW.pdf" },
-  { title: "ET3034x: Solar Energy", org: "DelftX / edX (TU Delft)", year: 2023, level: "Internasional", category: "Credential", file: "DelftX ET3034x Certificate _ edX.pdf" },
-  { title: "Python Fundamentals for Data Science", org: "DQ Lab", year: 2021, level: "Nasional", category: "Credential", file: "DQ_Fundamental Phyton.pdf" },
-  { title: "Introduction to Data Science with R", org: "DQ Lab", year: 2021, level: "Nasional", category: "Credential", file: "DQ_Data Science R.pdf" },
-  { title: "R Fundamentals for Data Science", org: "DQ Lab", year: 2021, level: "Nasional", category: "Credential", file: "DQ_R Fundamental.pdf" },
-  { title: "Fundamental SQL Using SELECT Statement", org: "DQ Lab", year: 2021, level: "Nasional", category: "Credential", file: "DQ_SQL Fundamental.pdf" },
-  { title: "Machine Learning & Deep Learning (KMMI)", org: "KMMI / Kemendikbud", year: 2022, level: "Nasional", category: "Credential", file: "KMMI_MLDL.pdf" },
-  { title: "BNSP Certification — PLC-Based Electronic Equipment Operation", org: "BNSP (Badan Nasional Sertifikasi Profesi)", year: 2022, level: "Nasional", category: "Credential", file: "Sertifikasi PLC.pdf" },
+  { title: "Cloud & Generative AI Fundamentals on AWS", org: "Dicoding Indonesia", year: 2026, level: "National", category: "Credential" },
+  { title: "Applied Machine Learning", org: "Dicoding Indonesia", year: 2022, level: "National", category: "Credential" },
+  { title: "Building Machine Learning Systems", org: "Dicoding Indonesia", year: 2026, level: "National", category: "Credential" },
+  { title: "Deep Learning Fundamentals", org: "Dicoding Indonesia", year: "", level: "National", category: "Credential" },
+  { title: "Generative AI Fundamentals", org: "Dicoding Indonesia", year: 2026, level: "National", category: "Credential" },
+  { title: "Data Analysis for Beginners", org: "Dicoding Indonesia", year: 2026, level: "National", category: "Credential" },
+  { title: "Data Science Fundamentals", org: "Dicoding Indonesia", year: 2026, level: "National", category: "Credential" },
+  { title: "Data Science with Microsoft Fabric — Data Processing Fundamentals", org: "Dicoding Indonesia", year: 2026, level: "National", category: "Credential" },
+  { title: "Building Gen AI Applications with Microsoft Azure", org: "Dicoding Indonesia", year: 2026, level: "National", category: "Credential" },
+  { title: "Data Processing Fundamentals", org: "Dicoding Indonesia", year: 2026, level: "National", category: "Credential" },
+  { title: "Machine Learning for Beginners", org: "Dicoding Indonesia", year: 2026, level: "National", category: "Credential" },
+  { title: "Fundamentals of Artificial Intelligence", org: "Dicoding Indonesia", year: 2026, level: "National", category: "Credential" },
+  { title: "Personal Development Strategy", org: "Dicoding Indonesia", year: 2026, level: "National", category: "Credential" },
+  { title: "Prompt Engineering for Software Developers", org: "Dicoding Indonesia", year: 2026, level: "National", category: "Credential" },
+  { title: "Programming with Python — Fundamentals", org: "Dicoding Indonesia", year: 2026, level: "National", category: "Credential" },
+  { title: "Git & GitHub Fundamentals", org: "Dicoding Indonesia", year: 2022, level: "National", category: "Credential" },
+  { title: "Data Visualization Fundamentals", org: "Dicoding Indonesia", year: 2021, level: "National", category: "Credential" },
+  { title: "Independent Certified Study (SIB) — Front-End & Machine Learning", org: "Dicoding / Ministry of Education", year: 2022, level: "National", category: "Credential" },
+  { title: "Renewable Power and Electricity Systems", org: "Coursera / University of Colorado Boulder", year: 2023, level: "International", category: "Credential" },
+  { title: "Electrical Power Generation — An Industrial Outlook", org: "Coursera / L&T EduTech", year: 2023, level: "International", category: "Credential" },
+  { title: "ET3034x: Solar Energy", org: "DelftX / edX (TU Delft)", year: 2023, level: "International", category: "Credential" },
+  { title: "Python Fundamentals for Data Science", org: "DQ Lab", year: 2021, level: "National", category: "Credential" },
+  { title: "Introduction to Data Science with R", org: "DQ Lab", year: 2021, level: "National", category: "Credential" },
+  { title: "R Fundamentals for Data Science", org: "DQ Lab", year: 2021, level: "National", category: "Credential" },
+  { title: "Fundamental SQL Using SELECT Statement", org: "DQ Lab", year: 2021, level: "National", category: "Credential" },
+  { title: "Machine Learning & Deep Learning (KMMI)", org: "KMMI / Ministry of Education", year: 2022, level: "National", category: "Credential" },
+  { title: "BNSP Certification — PLC-Based Electronic Equipment Operation", org: "BNSP (National Professional Certification Agency)", year: 2022, level: "National", category: "Credential" },
 
   // ── ORGANIZATION ──
-  { title: "Chairman — UKM Einstein Research Club, FT UNEJ", org: "UKM Einstein FT UNEJ", year: 2021, level: "Universitas", category: "Organization", label: "Led 4 departments · 84% program completion · 26 awards", file: "UKM Einstein.pdf" },
-  { title: "East Java Representative — Indonesia–Korea Youth Exchange Program", org: "Kemenpora RI", year: 2023, level: "Internasional", category: "Organization", label: "Youth Exchange Program", file: "Korea Youth Exchange.pdf" },
-  { title: "Staff Member — UKM Mustika UNEJ", org: "UKM Mustika UNEJ", year: 2021, level: "Universitas", category: "Organization", file: "UKM Mustika.pdf" },
-  { title: "Member — Sahabat Perpustakaan UNEJ", org: "Perpustakaan UNEJ", year: 2021, level: "Universitas", category: "Organization", file: "Sahabat Perpustakaan.png" },
-  { title: "Chief Organizer — Einstein Great Event", org: "UKM Einstein FT UNEJ", year: 2021, level: "Universitas", category: "Organization", file: "EGE_Ketupel.pdf" },
-  { title: "Staff Organizer — JLT Event", org: "Himpunan Mahasiswa Elektro UNEJ", year: 2022, level: "Universitas", category: "Organization", file: "JLT_Acara.pdf" },
-  { title: "Organizing Committee Member — Millenial Entrepreneur Talks Event", org: "PPI Dunia", year: 2022, level: "Internasional", category: "Organization", file: "MET_Koordinator Commitee.jpg" },
-  { title: "Participant — MTQ (Musabaqah Tilawatil Quran) 2021", org: "LPTQ / Kab. Jember", year: 2021, level: "Kabupaten", category: "Competition", file: "MTQ 2021.pdf" },
-  { title: "Participant — MTQ (Musabaqah Tilawatil Quran) 2022", org: "LPTQ / Kab. Jember", year: 2022, level: "Kabupaten", category: "Competition", file: "MTQ 2022.pdf" },
+  { title: "Chairman — UKM Einstein Research Club, FT UNEJ", org: "UKM Einstein FT UNEJ", year: 2021, level: "University", category: "Organization", label: "Led 4 departments · 84% program completion · 26 awards" },
+  { title: "East Java Representative — Indonesia–Korea Youth Exchange Program", org: "Ministry of Youth and Sports (Kemenpora)", year: 2023, level: "International", category: "Organization", label: "Youth Exchange Program" },
+  { title: "Staff Member — UKM Mustika UNEJ", org: "UKM Mustika UNEJ", year: 2021, level: "University", category: "Organization" },
+  { title: "Member — Sahabat UNEJ Library", org: "UNEJ Library", year: 2021, level: "University", category: "Organization" },
+  { title: "Chief Organizer — Einstein Great Event", org: "UKM Einstein FT UNEJ", year: 2021, level: "University", category: "Organization" },
+  { title: "Staff Organizer — JLT Event", org: "Electrical Engineering Student Association, UNEJ", year: 2022, level: "University", category: "Organization" },
+  { title: "Organizing Committee Member — Millenial Entrepreneur Talks Event", org: "PPI Dunia", year: 2022, level: "International", category: "Organization" },
+  { title: "Participant — MTQ (Musabaqah Tilawatil Quran) 2021", org: "LPTQ / Jember Regency", year: 2021, level: "District", category: "Competition" },
+  { title: "Participant — MTQ (Musabaqah Tilawatil Quran) 2022", org: "LPTQ / Jember Regency", year: 2022, level: "District", category: "Competition" },
 ];
 
 // ----------------------------------------------------------------
@@ -112,54 +106,63 @@ const projects = [
   },
   {
     title: "F-Light — Energy-Efficient Fishing Vessel Lamp Powered by Solar Panels",
-    description: "F-Light is a solar-powered lighting system for traditional bagan tancap fishing vessels in Muncar, Banyuwangi, designed to replace costly and polluting diesel generators with a clean, renewable alternative. This project has been selected and funded under the Program Pembinaan Mahasiswa Wirausaha (P2MW) by the Indonesian Ministry of Higher Education, Science, and Technology, recognizing its potential as a sustainable and economically viable innovation for coastal fishing communities.",
+    description: "F-Light is a solar-powered lighting system for traditional bagan tancap fishing vessels in Muncar, Banyuwangi, designed to replace costly and polluting diesel generators with a clean, renewable alternative. This project has been selected and funded under the Student Entrepreneur Development Program (P2MW) by the Indonesian Ministry of Higher Education, Science, and Technology, recognizing its potential as a sustainable and economically viable innovation for coastal fishing communities.",
     tags: ["Renewable Energy", "Solar", "Entrepreneurship"],
     icon: "energy",
-    year: "2022",
-    file: "PPMW.pdf"
+    year: "2022"
   },
   {
     title: "PROMAHADESA — Renewable Energy Teaching Kit for SDN Ajung 01 Kalisat",
-    description: "Led a community service team under Universitas Jember's Program Mahasiswa Berdesa (PROMAHADESA) to design and develop hands-on renewable energy teaching aids for SDN Ajung 01 Kalisat, supporting K-13 thematic learning and improving science process skills among elementary school students.",
+    description: "Led a community service team under Universitas Jember's Village Student Program (PROMAHADESA) to design and develop hands-on renewable energy teaching aids for SDN Ajung 01 Kalisat, supporting K-13 thematic learning and improving science process skills among elementary school students.",
     tags: ["Community Development", "Renewable Energy", "Education"],
     icon: "energy",
-    year: "2022",
-    file: "PROMAHADESA.pdf"
+    year: "2022"
   },
   {
     title: "Scopus Q3 Journal Publication & Patent Application",
     description: "Undergraduate thesis published in the International Journal of Power Electronics and Drive Systems (IJPEDS, Scopus Q3, 2023): “Switch mode power supply with flyback LED driver topology in public lighting systems energy supply.” A patent application has also been filed for the flyback switch-mode power supply for LED drivers.",
     tags: ["Power Electronics", "Scopus Q3", "Patent Filed"],
     icon: "research",
-    year: "2023",
-    file: "IJEPEDS.pdf"
+    year: "2023"
   },
   {
     title: "KBMI Funded Business Plan — Barokah Sari Herbal",
-    description: "Led a team that secured national funding from Kemendikbud's KBMI (Business Incubator) program. Kegiatan Berwirausaha Mahasiswa Indonesia (KBMI) 2021, competing among 2,944 proposals from 394 universities across Indonesia. Developed 'Barokah Sari Herbal', a herbal rhizome root powder beverage crafted to strengthen the immune system as a natural solution during the COVID-19 pandemic.",
-    tags: ["Entrepreneurship", "Traditional Drink", "Rhyzome root"],
+    description: "Led a team that secured national funding from the Ministry of Education's KBMI business incubator program. Indonesian Student Entrepreneurship Program (KBMI) 2021, competing among 2,944 proposals from 394 universities across Indonesia. Developed 'Barokah Sari Herbal', a herbal rhizome root powder beverage crafted to strengthen the immune system as a natural solution during the COVID-19 pandemic.",
+    tags: ["Entrepreneurship", "Traditional Drink", "Rhizome root"],
     icon: "business",
-    year: "2021",
-    file: "Lolos Pendanaan_KBMI.pdf"
+    year: "2021"
   },
   {
     title: "LIDM 2021 — SERVERKITA: Modified Set-Top Box Mini Server for E-Learning",
-    description: "Achieved 2nd place at the national LIDM (Lomba Inovasi Digital Mahasiswa). Developed SERVERKITA, an innovative mini server built from a modified set-top box designed to run a Moodle-based e-learning management system. Offers an affordable and reliable alternative to conventional server hardware, significantly reducing infrastructure costs for educational institutions implementing digital learning systems.",
+    description: "Achieved 2nd place at the national LIDM (National Student Digital Innovation Competition). Developed SERVERKITA, an innovative mini server built from a modified set-top box designed to run a Moodle-based e-learning management system. Offers an affordable and reliable alternative to conventional server hardware, significantly reducing infrastructure costs for educational institutions implementing digital learning systems.",
     tags: ["Innovation", "Digital", "E-learning"],
     icon: "award",
-    year: "2021",
-    file: "Juara 2_LIDM Kementrian.pdf"
+    year: "2021"
   },
   {
     title: "Co-Author — Buku Karya Bersama Mahasiswa (Student Book)",
-    description: "Co-author of a registered-copyright collaborative academic book on energy storage technology, published under LP3M Universitas Jember, titled “Teknologi Penyimpanan Energi dan Perkembangannya.”",
+    description: "Co-author of a registered-copyright collaborative academic book on energy storage technology, published under LP3M Universitas Jember, titled “Energy Storage Technology and Its Development.”",
     tags: ["Publication", "Author", "Book"],
     icon: "research",
-    year: "2020",
-    file: "Buku Karya Mahasiswa_Penulis.pdf"
+    year: "2020"
   },
 ];
 
+
+const repos = [
+  { name: "alloy-alchemist", desc: "Live calculator: steel composition to microstructure, hardness band and heat-treatment hint." },
+  { name: "steel-tutor", desc: "Chrome web app that teaches 12 metallurgy topics with simulations and quizzes." },
+  { name: "ml-metallurgy", desc: "Steel yield strength from composition, with grouped (honest) evaluation, plus a corroded-rebar chapter." },
+  { name: "reproducible-steel-models", desc: "Nested-CV models on UCI Steel Plates and MatBench steels, with conformal intervals." },
+  { name: "steel-data-quality-gate", desc: "steelgate CLI: schema, unit and leakage checks for steel datasets." },
+  { name: "steel-defect-detection", desc: "U-Net on Severstal surface defects (test Dice 0.564)." },
+  { name: "steel-microstructure", desc: "ResNet18 on NIST UHCSDB micrographs (accuracy 0.834, macro-F1 0.769, n = 145)." },
+  { name: "steel-process-simulation", desc: "Five small solvers with verification: solidification, segregation, grain growth, quench, hydrogen fatigue." },
+  { name: "lpbf-porosity-process-window", desc: "Porosity process window for AlNiCo 8 LPBF, from 115 measured specimens." },
+  { name: "critical-minerals-market", desc: "Battery metals: supply, refining, EV demand, price, Indonesia nickel." },
+  { name: "steel-market-china-indonesia", desc: "China and Indonesia steel: production, demand to 2030, carbon by route." },
+  { name: "industrial-ml-benchmarks", desc: "Honest ML evaluation on industrial time series: bearings, turbofan RUL, steel-plant energy, BOF soft sensor." },
+];
 
 // ----------------------------------------------------------------
 // HERO — rotating roles (edit freely)
@@ -235,10 +238,10 @@ const icons = {
 const eyeIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`;
 
 function getLevelClass(level) {
-  if (level === 'Internasional') return 'level-Internasional';
-  if (level === 'Nasional')      return 'level-Nasional';
-  if (level === 'Universitas')   return 'level-Universitas';
-  if (level === 'Kabupaten')     return 'level-Kabupaten';
+  if (level === 'International') return 'level-Internasional';
+  if (level === 'National')      return 'level-Nasional';
+  if (level === 'University')    return 'level-Universitas';
+  if (level === 'District')      return 'level-Kabupaten';
   if (level.includes('Regional')) return 'level-Regional';
   return 'level-default';
 }
@@ -272,7 +275,6 @@ function renderCertificates() {
       </div>
       <div class="cert-meta">${highlight(cert.org, q)}</div>
       <div class="cert-year">${[cert.year, esc(cert.label || cert.category)].filter(Boolean).join(' · ')}</div>
-      ${cert.file ? `<button class="cert-view-btn" data-file="${esc(cert.file)}" data-title="${esc(cert.title)}">${eyeIcon} View Credential</button>` : ''}
     </div>
   `).join('') : `<p class="cert-empty">No certificates match “${esc(q)}”.</p>`;
 
@@ -339,7 +341,6 @@ function renderProjects() {
         <div class="project-tags">
           ${p.tags.map(t => `<span class="project-tag">${esc(t)}</span>`).join('')}
         </div>
-        ${p.file ? `<div class="project-actions"><button class="cert-view-btn" data-file="${esc(p.file)}" data-title="${esc(p.title)}">${eyeIcon} View Credential</button></div>` : ''}
       </div>
     </div>
   `).join('');
@@ -359,59 +360,23 @@ function renderProjects() {
 }
 
 // ================================================================
-// MODAL
+// SOFTWARE PROJECTS (GitHub repositories)
 // ================================================================
-let lastFocus = null;
-function openModal(file, title) {
-  const body = $('#modalBody');
-  const path = `assets/images/certificates/${encodeURI(file)}`;
-  const ext  = file.split('.').pop().toLowerCase();
-
-  $('#modalTitle').textContent = title;
-  $('#modalOpen').href = path;
-  $('#modalOpen').hidden = false;
-  body.innerHTML = '<p class="modal-note">Loading…</p>';
-
-  // If the credential file hasn't been uploaded yet, show a friendly note instead of a 404
-  fetch(path, { method: 'HEAD' })
-    .then(r => r.ok)
-    .catch(() => true) // offline / file:// — just try to show it
-    .then(exists => {
-      if (!$('#modalOverlay').classList.contains('active')) return;
-      if (!exists) {
-        $('#modalOpen').hidden = true;
-        body.innerHTML = `<p class="modal-note">The credential file for this certificate will be available soon.</p>`;
-        return;
-      }
-      body.innerHTML = ext === 'pdf'
-        ? `<iframe src="${path}" title="${esc(title)}"></iframe>`
-        : `<img src="${path}" alt="${esc(title)}" />`;
-    });
-
-  lastFocus = document.activeElement;
-  $('#modalOverlay').classList.add('active');
-  document.body.style.overflow = 'hidden';
-  $('#modalClose').focus();
+function renderRepos() {
+  $('#repoGrid').innerHTML = repos.map(r => `
+    <div class="project-card reveal">
+      <div class="project-body">
+        <h3><a href="https://github.com/ahmadishamulayadyakmal/${esc(r.name)}" target="_blank" rel="noopener">${esc(r.name)}</a></h3>
+        <p class="project-desc expanded">${esc(r.desc)}</p>
+      </div>
+    </div>
+  `).join('');
 }
 
-function closeModal() {
-  const overlay = $('#modalOverlay');
-  if (!overlay.classList.contains('active')) return;
-  overlay.classList.remove('active');
-  $('#modalBody').innerHTML = '';
-  document.body.style.overflow = '';
-  if (lastFocus) lastFocus.focus();
-}
-
-$('#modalClose').addEventListener('click', closeModal);
-$('#modalOverlay').addEventListener('click', e => { if (e.target === e.currentTarget) closeModal(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
-
-// One listener for every "View Credential" button and "Copy" button
+// ================================================================
+// COPY BUTTONS
+// ================================================================
 document.addEventListener('click', e => {
-  const view = e.target.closest('[data-file]');
-  if (view) { openModal(view.dataset.file, view.dataset.title); return; }
-
   const copy = e.target.closest('[data-copy]');
   if (copy) {
     const text = copy.dataset.copy;
@@ -847,6 +812,7 @@ $('#statCerts').dataset.count = certificates.length;
 $('#statCerts').textContent = `${certificates.length}+`;
 initCertificates();
 renderProjects();
+renderRepos();
 observeReveal();
 initScroll();
 initTyping();

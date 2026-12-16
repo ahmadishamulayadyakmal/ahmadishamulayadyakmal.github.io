@@ -19,12 +19,13 @@
   <link rel="stylesheet" href="assets/css/style.css" />
 </head>
 <body>
+  <a class="skip-link" href="#about">Skip to content</a>
 
   <!-- ============================================================
        NAVIGATION
        To update: change the nav links or your name in the brand
   ============================================================ -->
-  <nav class="navbar" id="navbar">
+  <nav class="navbar" id="navbar" aria-label="Main">
     <div class="nav-container">
       <a href="#home" class="nav-brand">Ahmad Ishamul</a>
       <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
@@ -36,8 +37,9 @@
         <li><a href="#experience">Experience</a></li>
         <li><a href="#education">Education</a></li>
         <li><a href="#research">Research</a></li>
+        <li><a href="#projects">Projects</a></li>
         <li><a href="#certificates">Certificates</a></li>
-        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#portfolio">Research &amp; Awards</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </div>
@@ -62,7 +64,7 @@
         </p>
         <div class="hero-cta hero-anim" style="--d:4">
           <a href="#contact" class="btn btn-primary magnetic">Get In Touch</a>
-          <a href="assets/images/certificates/CV_Ahmad_Ishamul_Ayady_Akmal.pdf" target="_blank" class="btn btn-outline magnetic">Download CV</a>
+          <a href="#projects" class="btn btn-outline magnetic">View Projects</a>
         </div>
         <div class="hero-badges hero-anim" style="--d:5">
           <span class="badge">LPDP–Tsingshan Scholar</span>
@@ -515,16 +517,36 @@
   </section>
 
   <!-- ============================================================
+       PROJECTS SECTION (GitHub repositories)
+       To update: edit the `repos` array in assets/js/main.js
+  ============================================================ -->
+  <section id="projects" class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Open Source</span>
+        <h2>Software &amp; Data Projects</h2>
+        <p class="section-desc">Twelve public repositories on metallurgy, steel data, process simulation and market analysis. Each links to its GitHub page.</p>
+      </div>
+      <div class="portfolio-grid" id="repoGrid">
+        <!-- Populated by main.js -->
+      </div>
+      <noscript>
+        <p>Projects are listed on <a href="https://github.com/ahmadishamulayadyakmal?tab=repositories">GitHub</a>.</p>
+      </noscript>
+    </div>
+  </section>
+
+  <!-- ============================================================
        CERTIFICATES SECTION
        To update: edit the certificates array in assets/js/main.js
-       Each entry has: title, org, year, level, category, file
+       Each entry has: title, org, year, level, category
   ============================================================ -->
   <section id="certificates" class="section section-alt">
     <div class="container">
       <div class="section-header reveal">
         <span class="section-tag">Achievements</span>
         <h2>Certificates &amp; Awards</h2>
-        <p class="section-desc">Certificates and awards across international, national, and academic levels.</p>
+        <p class="section-desc">Awards, credentials and leadership roles across international, national and university levels. Certificate scans are not published.</p>
       </div>
 
       <!-- Filter buttons (counts are added by main.js) -->
@@ -558,7 +580,7 @@
     <div class="container">
       <div class="section-header reveal">
         <span class="section-tag">Portfolio</span>
-        <h2>Projects &amp; Research</h2>
+        <h2>Research, Publications &amp; Awards</h2>
       </div>
       <div class="portfolio-grid" id="portfolioGrid">
         <!-- Populated by main.js -->
@@ -568,7 +590,7 @@
 
   <!-- ============================================================
        CONTACT SECTION
-       To update: email, LinkedIn URL, GitHub URL, phone below
+       To update: email, LinkedIn URL, GitHub URL below
   ============================================================ -->
   <section id="contact" class="section section-alt">
     <div class="container">
@@ -602,14 +624,6 @@
           <h3>GitHub</h3>
           <!-- UPDATE: change GitHub URL here -->
           <a href="https://github.com/ahmadishamulayadyakmal" target="_blank" rel="noopener">github.com/ahmadishamulayadyakmal</a>
-        </div>
-        <div class="contact-card reveal">
-          <div class="contact-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8a19.79 19.79 0 01-3.07-8.63A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.16 6.16l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-          </div>
-          <h3>Phone / WhatsApp</h3>
-          <!-- UPDATE: change phone number here -->
-          <a href="https://wa.me/[phone removed]" target="_blank" rel="noopener">[phone removed]</a>
         </div>
         <div class="contact-card reveal">
           <div class="contact-icon">
@@ -647,22 +661,6 @@
     <svg class="to-top-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
   </button>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-  <!-- Certificate Modal -->
-  <div class="modal-overlay" id="modalOverlay">
-    <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <div class="modal-header">
-        <h3 id="modalTitle">Certificate</h3>
-        <div class="modal-actions">
-          <a class="modal-open" id="modalOpen" href="#" target="_blank" rel="noopener">Open in new tab ↗</a>
-          <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
-        </div>
-      </div>
-      <div class="modal-body" id="modalBody">
-        <!-- PDF or image rendered here by main.js -->
-      </div>
-    </div>
-  </div>
 
   <script src="assets/js/main.js"></script>
 </body>
