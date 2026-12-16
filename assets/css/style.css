@@ -195,7 +195,9 @@ img { display: block; max-width: 100%; }
   font-size: 1rem; color: var(--text-muted);
   max-width: 480px; margin-bottom: 32px;
 }
-.hero-cta { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 28px; }
+.hero-cta { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 12px; }
+.cv-note { font-size: 0.85rem; opacity: 0.8; margin: 0 0 24px; }
+.hero-cta .btn:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
 .hero-badges { display: flex; gap: 10px; flex-wrap: wrap; }
 .badge {
   font-size: .78rem; font-weight: 600;
