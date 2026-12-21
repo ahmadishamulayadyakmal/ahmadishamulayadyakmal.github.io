@@ -1011,3 +1011,13 @@ img { display: block; max-width: 100%; }
 .skip-link:focus { left: 1rem; top: 1rem; }
 .project-card h3 a { color: inherit; }
 .project-card h3 a:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+
+/* ---- Results gallery ---- */
+.results-gallery { margin-top: 56px; }
+.results-title { text-align: center; margin-bottom: 8px; }
+.results-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; margin-top: 24px; }
+.results-item { margin: 0; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
+.results-item img { display: block; width: 100%; height: auto; background: #fff; }
+.results-item figcaption { padding: 12px 16px; font-size: 0.9rem; display: flex; flex-direction: column; gap: 2px; }
+.results-item figcaption a { font-weight: 600; }
+.results-item figcaption span { color: var(--gray-600, #555); }
