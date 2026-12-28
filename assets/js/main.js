@@ -150,18 +150,18 @@ const projects = [
 
 
 const repos = [
-  { name: "alloy-alchemist", desc: "Live calculator: steel composition to microstructure, hardness band and heat-treatment hint." },
-  { name: "steel-tutor", desc: "Chrome web app that teaches 12 metallurgy topics with simulations and quizzes." },
-  { name: "ml-metallurgy", desc: "Steel yield strength from composition, with grouped (honest) evaluation, plus a corroded-rebar chapter." },
-  { name: "reproducible-steel-models", desc: "Nested-CV models on UCI Steel Plates and MatBench steels, with conformal intervals. Public benchmark data, no plant data." },
-  { name: "steel-data-quality-gate", desc: "steelgate CLI: schema, unit and leakage checks for steel datasets." },
-  { name: "steel-defect-detection", desc: "U-Net on Severstal surface defects (test Dice 0.564)." },
-  { name: "steel-microstructure", desc: "ResNet18 on NIST UHCSDB micrographs (accuracy 0.834, macro-F1 0.769, n = 145)." },
-  { name: "steel-process-simulation", desc: "Five small solvers with verification: solidification, segregation, grain growth, quench, hydrogen fatigue. Synthetic inputs, no plant validation." },
-  { name: "lpbf-porosity-process-window", desc: "Porosity process window for AlNiCo 8 LPBF, from 115 measured specimens." },
-  { name: "critical-minerals-market", desc: "Battery metals: supply, refining, EV demand, price, Indonesia nickel." },
-  { name: "steel-market-china-indonesia", desc: "China and Indonesia steel: production, demand to 2030, carbon by route. Public data and scenario paths, not a forecast of record." },
-  { name: "industrial-ml-benchmarks", desc: "Honest ML evaluation on industrial time series: bearings, turbofan RUL, steel-plant energy, BOF soft sensor (synthetic)." },
+  { name: "alloy-alchemist", cat: 'metallurgy', tags: ['Calculator', 'Heat treatment'], desc: "Live calculator: steel composition to microstructure, hardness band and heat-treatment hint." },
+  { name: "steel-tutor", cat: 'metallurgy', tags: ['Web app', 'Quizzes'], desc: "Chrome web app that teaches 12 metallurgy topics with simulations and quizzes." },
+  { name: "ml-metallurgy", cat: 'ml', tags: ['Yield strength', 'Grouped evaluation'], desc: "Steel yield strength from composition, with grouped (honest) evaluation, plus a corroded-rebar chapter." },
+  { name: "reproducible-steel-models", cat: 'ml', tags: ['Nested CV', 'Conformal intervals'], desc: "Nested-CV models on UCI Steel Plates and MatBench steels, with conformal intervals. Public benchmark data, no plant data." },
+  { name: "steel-data-quality-gate", cat: 'ml', tags: ['CLI', 'Leakage checks'], desc: "steelgate CLI: schema, unit and leakage checks for steel datasets." },
+  { name: "steel-defect-detection", cat: 'ml', tags: ['U-Net', 'Severstal'], desc: "U-Net on Severstal surface defects (test Dice 0.564)." },
+  { name: "steel-microstructure", cat: 'ml', tags: ['ResNet18', 'NIST UHCSDB'], desc: "ResNet18 on NIST UHCSDB micrographs (accuracy 0.834, macro-F1 0.769, n = 145)." },
+  { name: "steel-process-simulation", cat: 'simulation', tags: ['Solvers', 'Synthetic inputs'], desc: "Five small solvers with verification: solidification, segregation, grain growth, quench, hydrogen fatigue. Synthetic inputs, no plant validation." },
+  { name: "lpbf-porosity-process-window", cat: 'metallurgy', tags: ['LPBF', 'AlNiCo 8'], desc: "Porosity process window for AlNiCo 8 LPBF, from 115 measured specimens." },
+  { name: "critical-minerals-market", cat: 'market', tags: ['Battery metals', 'Nickel'], desc: "Battery metals: supply, refining, EV demand, price, Indonesia nickel." },
+  { name: "steel-market-china-indonesia", cat: 'market', tags: ['China', 'Indonesia'], desc: "China and Indonesia steel: production, demand to 2030, carbon by route. Public data and scenario paths, not a forecast of record." },
+  { name: "industrial-ml-benchmarks", cat: 'ml', tags: ['Time series', 'Synthetic BOF'], desc: "Honest ML evaluation on industrial time series: bearings, turbofan RUL, steel-plant energy, BOF soft sensor (synthetic)." },
 ];
 
 // ----------------------------------------------------------------
@@ -362,15 +362,31 @@ function renderProjects() {
 // ================================================================
 // SOFTWARE PROJECTS (GitHub repositories)
 // ================================================================
+const repoCats = {
+  metallurgy: { label: 'Metallurgy', icon: '<path d="M12 2c3 4 6 6.5 6 11a6 6 0 0 1-12 0c0-2 1-3.5 2-5 .5 1.5 1.500 2 2.500 2C11 7 10 4.500 12 2z"/>' },
+  ml:         { label: 'ML & Data', icon: '<path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/>' },
+  simulation: { label: 'Simulation', icon: '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 12h16M12 4v16"/>' },
+  market:     { label: 'Market', icon: '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>' },
+};
+const GH_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .5C5.650.5.500 5.650.500 12c0 5.080 3.290 9.390 7.860 10.910.58.110.79-.25.79-.56v-2c-3.200.700-3.870-1.540-3.870-1.540-.52-1.330-1.280-1.690-1.280-1.690-1.040-.71.080-.7.080-.7 1.150.08 1.760 1.180 1.760 1.180 1.030 1.760 2.700 1.250 3.360.96.100-.75.400-1.250.730-1.540-2.560-.29-5.250-1.280-5.250-5.700 0-1.260.450-2.290 1.180-3.100-.12-.29-.51-1.470.110-3.060 0 0 .97-.31 3.170 1.180a11 11 0 0 1 5.780 0c2.200-1.490 3.170-1.180 3.170-1.180.63 1.590.23 2.770.11 3.060.74.810 1.180 1.840 1.180 3.100 0 4.430-2.700 5.400-5.270 5.690.41.360.78 1.060.78 2.140v3.170c0 .31.210.68.800.560A11.500 11.500 0 0 0 23.500 12C23.500 5.650 18.350.5 12 .5z"/></svg>';
 function renderRepos() {
-  $('#repoGrid').innerHTML = repos.map(r => `
-    <div class="project-card reveal">
+  $('#repoGrid').innerHTML = repos.map(r => {
+    const c = repoCats[r.cat];
+    const url = `https://github.com/ahmadishamulayadyakmal/${esc(r.name)}`;
+    return `
+    <div class="project-card repo-card repo-${r.cat} reveal">
       <div class="project-body">
-        <h3><a href="https://github.com/ahmadishamulayadyakmal/${esc(r.name)}" target="_blank" rel="noopener noreferrer">${esc(r.name)}</a></h3>
+        <div class="repo-top">
+          <span class="repo-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${c.icon}</svg></span>
+          <span class="repo-pill">${c.label}</span>
+        </div>
+        <h3><a href="${url}" target="_blank" rel="noopener noreferrer">${esc(r.name)}</a></h3>
         <p class="project-desc expanded">${esc(r.desc)}</p>
+        <div class="repo-tags">${r.tags.map(t => `<span class="repo-chip">${esc(t)}</span>`).join('')}</div>
+        <a class="btn btn-primary repo-btn" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="View ${esc(r.name)} on GitHub">${GH_ICON}<span>View on GitHub</span></a>
       </div>
-    </div>
-  `).join('');
+    </div>`;
+  }).join('');
 }
 
 // ================================================================
