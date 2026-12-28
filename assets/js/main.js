@@ -153,15 +153,15 @@ const repos = [
   { name: "alloy-alchemist", desc: "Live calculator: steel composition to microstructure, hardness band and heat-treatment hint." },
   { name: "steel-tutor", desc: "Chrome web app that teaches 12 metallurgy topics with simulations and quizzes." },
   { name: "ml-metallurgy", desc: "Steel yield strength from composition, with grouped (honest) evaluation, plus a corroded-rebar chapter." },
-  { name: "reproducible-steel-models", desc: "Nested-CV models on UCI Steel Plates and MatBench steels, with conformal intervals." },
+  { name: "reproducible-steel-models", desc: "Nested-CV models on UCI Steel Plates and MatBench steels, with conformal intervals. Public benchmark data, no plant data." },
   { name: "steel-data-quality-gate", desc: "steelgate CLI: schema, unit and leakage checks for steel datasets." },
   { name: "steel-defect-detection", desc: "U-Net on Severstal surface defects (test Dice 0.564)." },
   { name: "steel-microstructure", desc: "ResNet18 on NIST UHCSDB micrographs (accuracy 0.834, macro-F1 0.769, n = 145)." },
-  { name: "steel-process-simulation", desc: "Five small solvers with verification: solidification, segregation, grain growth, quench, hydrogen fatigue." },
+  { name: "steel-process-simulation", desc: "Five small solvers with verification: solidification, segregation, grain growth, quench, hydrogen fatigue. Synthetic inputs, no plant validation." },
   { name: "lpbf-porosity-process-window", desc: "Porosity process window for AlNiCo 8 LPBF, from 115 measured specimens." },
   { name: "critical-minerals-market", desc: "Battery metals: supply, refining, EV demand, price, Indonesia nickel." },
-  { name: "steel-market-china-indonesia", desc: "China and Indonesia steel: production, demand to 2030, carbon by route." },
-  { name: "industrial-ml-benchmarks", desc: "Honest ML evaluation on industrial time series: bearings, turbofan RUL, steel-plant energy, BOF soft sensor." },
+  { name: "steel-market-china-indonesia", desc: "China and Indonesia steel: production, demand to 2030, carbon by route. Public data and scenario paths, not a forecast of record." },
+  { name: "industrial-ml-benchmarks", desc: "Honest ML evaluation on industrial time series: bearings, turbofan RUL, steel-plant energy, BOF soft sensor (synthetic)." },
 ];
 
 // ----------------------------------------------------------------
@@ -366,7 +366,7 @@ function renderRepos() {
   $('#repoGrid').innerHTML = repos.map(r => `
     <div class="project-card reveal">
       <div class="project-body">
-        <h3><a href="https://github.com/ahmadishamulayadyakmal/${esc(r.name)}" target="_blank" rel="noopener">${esc(r.name)}</a></h3>
+        <h3><a href="https://github.com/ahmadishamulayadyakmal/${esc(r.name)}" target="_blank" rel="noopener noreferrer">${esc(r.name)}</a></h3>
         <p class="project-desc expanded">${esc(r.desc)}</p>
       </div>
     </div>
